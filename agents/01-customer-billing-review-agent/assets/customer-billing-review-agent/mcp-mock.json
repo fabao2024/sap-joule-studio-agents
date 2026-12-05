@@ -1,0 +1,443 @@
+{
+  "servers": {
+    "sap-s4-ce-billingdocument-0001": {
+      "mcp_server_name": "sap.s4/CE_BILLINGDOCUMENT_0001",
+      "description": "MCP server exposing SAP S/4HANA Billing Document (CE_BILLINGDOCUMENT_0001) read operations as MCP tools.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service with optional filtering to reduce token consumption.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "Filter to reduce metadata output"}
+            },
+            "required": []
+          },
+          "mock_response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><edmx:Edmx Version=\"4.0\" xmlns:edmx=\"http://docs.oasis-open.org/odata/ns/edmx\"><edmx:DataServices><Schema Namespace=\"sap_self\"><EntityType Name=\"BillingDocument\"><Key><PropertyRef Name=\"BillingDocument\"/></Key><Property Name=\"BillingDocument\" Type=\"Edm.String\"/><Property Name=\"BillingDocumentDate\" Type=\"Edm.Date\"/><Property Name=\"NetPaymentAmount\" Type=\"Edm.Decimal\"/><Property Name=\"TransactionCurrency\" Type=\"Edm.String\"/><Property Name=\"PaymentTerms\" Type=\"Edm.String\"/><Property Name=\"DueCalculationBaseDate\" Type=\"Edm.Date\"/><Property Name=\"CustomerPaymentTerms\" Type=\"Edm.String\"/></EntityType></Schema></edmx:DataServices></edmx:Edmx>"
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {"type": "array", "description": "Array of batch requests"}
+            },
+            "required": ["requests"]
+          },
+          "mock_response": {"responses": []}
+        },
+        "list_billingdocument_for_sap_self": {
+          "description": "Retrieve a list of billing documents from SAP S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression (e.g. SoldToParty eq '1000234')"},
+              "select": {"type": "string", "description": "Comma-separated list of properties to return"},
+              "orderby": {"type": "string", "description": "Sort order"},
+              "top": {"type": "string", "description": "Maximum number of results"},
+              "skip": {"type": "string", "description": "Number of results to skip"},
+              "expand": {"type": "string", "description": "Expand related entities"},
+              "count": {"type": "string", "description": "Include total count"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000012345",
+                "BillingDocumentDate": "2024-10-01",
+                "ActualBillingDate": "2024-10-01",
+                "SDDocumentCategory": "M",
+                "BillingDocumentType": "F2",
+                "SoldToParty": "1000234",
+                "NetAmount": "15000.00",
+                "TaxAmount": "1350.00",
+                "TotalGrossAmount": "16350.00",
+                "TransactionCurrency": "USD",
+                "PaymentTerms": "ZN30",
+                "DueCalculationBaseDate": "2024-10-01",
+                "CustomerPaymentTerms": "Net 30",
+                "OverallBillingStatus": "C",
+                "OverallPaymentStatus": "B",
+                "AccountingDocExternalReference": "ACC-2024-001"
+              },
+              {
+                "BillingDocument": "9000012346",
+                "BillingDocumentDate": "2024-10-15",
+                "ActualBillingDate": "2024-10-15",
+                "SDDocumentCategory": "M",
+                "BillingDocumentType": "F2",
+                "SoldToParty": "1000234",
+                "NetAmount": "8500.00",
+                "TaxAmount": "765.00",
+                "TotalGrossAmount": "9265.00",
+                "TransactionCurrency": "USD",
+                "PaymentTerms": "ZN30",
+                "DueCalculationBaseDate": "2024-10-15",
+                "CustomerPaymentTerms": "Net 30",
+                "OverallBillingStatus": "C",
+                "OverallPaymentStatus": "A",
+                "AccountingDocExternalReference": "ACC-2024-002"
+              }
+            ]
+          }
+        },
+        "get_billingdocument_for_sap_self": {
+          "description": "Retrieve a single billing document by its key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "billingdocument": {"type": "string", "description": "Billing document number"},
+              "select": {"type": "string", "description": "Properties to return"},
+              "expand": {"type": "string", "description": "Expand related entities"}
+            },
+            "required": ["billingdocument"]
+          },
+          "mock_response": {
+            "BillingDocument": "9000012345",
+            "BillingDocumentDate": "2024-10-01",
+            "ActualBillingDate": "2024-10-01",
+            "SDDocumentCategory": "M",
+            "BillingDocumentType": "F2",
+            "SoldToParty": "1000234",
+            "NetAmount": "15000.00",
+            "TaxAmount": "1350.00",
+            "TotalGrossAmount": "16350.00",
+            "TransactionCurrency": "USD",
+            "PaymentTerms": "ZN30",
+            "DueCalculationBaseDate": "2024-10-01",
+            "CustomerPaymentTerms": "Net 30",
+            "OverallBillingStatus": "C",
+            "OverallPaymentStatus": "B"
+          }
+        },
+        "count_billingdocument_for_sap_self": {
+          "description": "Get the total count of billing documents.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 2
+        },
+        "list_billingdocumentitem_for_sap_self": {
+          "description": "Retrieve a list of billing document items.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string"},
+              "select": {"type": "string"},
+              "orderby": {"type": "string"},
+              "top": {"type": "string"},
+              "skip": {"type": "string"},
+              "expand": {"type": "string"},
+              "count": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000012345",
+                "BillingDocumentItem": "10",
+                "Material": "MAT-001",
+                "BillingQuantity": "5.000",
+                "BillingQuantityUnit": "EA",
+                "NetAmount": "7500.00",
+                "TransactionCurrency": "USD"
+              },
+              {
+                "BillingDocument": "9000012345",
+                "BillingDocumentItem": "20",
+                "Material": "MAT-002",
+                "BillingQuantity": "2.000",
+                "BillingQuantityUnit": "EA",
+                "NetAmount": "7500.00",
+                "TransactionCurrency": "USD"
+              }
+            ]
+          }
+        },
+        "get_billingdocumentitem_for_sap_self": {
+          "description": "Retrieve a single billing document item by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "billingdocument": {"type": "string"},
+              "billingdocumentitem": {"type": "string"},
+              "select": {"type": "string"},
+              "expand": {"type": "string"}
+            },
+            "required": ["billingdocument", "billingdocumentitem"]
+          },
+          "mock_response": {
+            "BillingDocument": "9000012345",
+            "BillingDocumentItem": "10",
+            "Material": "MAT-001",
+            "BillingQuantity": "5.000",
+            "NetAmount": "7500.00",
+            "TransactionCurrency": "USD"
+          }
+        },
+        "count_billingdocumentitem_for_sap_self": {
+          "description": "Count billing document items.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "mock_response": 2
+        },
+        "list_billingdocumentitempartner_for_sap_self": {
+          "description": "Retrieve a list of billing document item partners.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}, "select": {"type": "string"}, "top": {"type": "string"}}, "required": []},
+          "mock_response": {"results": [{"BillingDocument": "9000012345", "BillingDocumentItem": "10", "PartnerFunction": "AG", "Customer": "1000234"}]}
+        },
+        "get_billingdocumentitempartner_for_sap_self": {
+          "description": "Retrieve a single billing document item partner.",
+          "input_schema": {"type": "object", "properties": {"billingdocument": {"type": "string"}, "billingdocumentitem": {"type": "string"}, "partnerfunction": {"type": "string"}}, "required": ["billingdocument", "billingdocumentitem", "partnerfunction"]},
+          "mock_response": {"BillingDocument": "9000012345", "BillingDocumentItem": "10", "PartnerFunction": "AG", "Customer": "1000234"}
+        },
+        "count_billingdocumentitempartner_for_sap_self": {
+          "description": "Count billing document item partners.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "mock_response": 1
+        },
+        "list_billingdocumentpartner_for_sap_self": {
+          "description": "Retrieve a list of billing document partners.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}, "select": {"type": "string"}, "top": {"type": "string"}}, "required": []},
+          "mock_response": {"results": [{"BillingDocument": "9000012345", "PartnerFunction": "AG", "Customer": "1000234", "CustomerName": "Kestrel Industrial Supply Customer A"}]}
+        },
+        "get_billingdocumentpartner_for_sap_self": {
+          "description": "Retrieve a single billing document partner.",
+          "input_schema": {"type": "object", "properties": {"billingdocument": {"type": "string"}, "partnerfunction": {"type": "string"}}, "required": ["billingdocument", "partnerfunction"]},
+          "mock_response": {"BillingDocument": "9000012345", "PartnerFunction": "AG", "Customer": "1000234", "CustomerName": "Kestrel Industrial Supply Customer A"}
+        },
+        "count_billingdocumentpartner_for_sap_self": {
+          "description": "Count billing document partners.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "mock_response": 1
+        },
+        "list_billingdocument__item_for_sap_self": {
+          "description": "Retrieve items of a billing document via navigation.",
+          "input_schema": {"type": "object", "properties": {"billingdocument_billingdocument": {"type": "string"}, "filter": {"type": "string"}}, "required": ["billingdocument_billingdocument"]},
+          "mock_response": {"results": [{"BillingDocument": "9000012345", "BillingDocumentItem": "10", "NetAmount": "7500.00"}]}
+        },
+        "get_billingdocument__item_for_sap_self": {
+          "description": "Get a single item of a billing document via navigation.",
+          "input_schema": {"type": "object", "properties": {"billingdocument_billingdocument": {"type": "string"}, "item_billingdocument": {"type": "string"}, "item_billingdocumentitem": {"type": "string"}}, "required": []},
+          "mock_response": {"BillingDocument": "9000012345", "BillingDocumentItem": "10", "NetAmount": "7500.00"}
+        },
+        "count_billingdocument__item_for_sap_self": {
+          "description": "Count items of a billing document.",
+          "input_schema": {"type": "object", "properties": {"billingdocument_billingdocument": {"type": "string"}, "filter": {"type": "string"}}, "required": ["billingdocument_billingdocument"]},
+          "mock_response": 2
+        },
+        "list_billingdocument__item__itempartner_for_sap_self": {
+          "description": "Retrieve item partners via nested navigation.",
+          "input_schema": {"type": "object", "properties": {"billingdocument_billingdocument": {"type": "string"}}, "required": []},
+          "mock_response": {"results": []}
+        },
+        "get_billingdocument__item__itempartner_for_sap_self": {
+          "description": "Get a single item partner via nested navigation.",
+          "input_schema": {"type": "object", "properties": {"billingdocument_billingdocument": {"type": "string"}}, "required": []},
+          "mock_response": {}
+        },
+        "count_billingdocument__item__itempartner_for_sap_self": {
+          "description": "Count item partners via nested navigation.",
+          "input_schema": {"type": "object", "properties": {"billingdocument_billingdocument": {"type": "string"}}, "required": []},
+          "mock_response": 0
+        },
+        "list_billingdocument__partner_for_sap_self": {
+          "description": "Retrieve partners of a billing document via navigation.",
+          "input_schema": {"type": "object", "properties": {"billingdocument_billingdocument": {"type": "string"}, "filter": {"type": "string"}}, "required": ["billingdocument_billingdocument"]},
+          "mock_response": {"results": [{"BillingDocument": "9000012345", "PartnerFunction": "AG", "Customer": "1000234"}]}
+        },
+        "get_billingdocument__partner_for_sap_self": {
+          "description": "Get a single partner of a billing document via navigation.",
+          "input_schema": {"type": "object", "properties": {"billingdocument_billingdocument": {"type": "string"}}, "required": []},
+          "mock_response": {"BillingDocument": "9000012345", "PartnerFunction": "AG", "Customer": "1000234"}
+        },
+        "count_billingdocument__partner_for_sap_self": {
+          "description": "Count partners of a billing document.",
+          "input_schema": {"type": "object", "properties": {"billingdocument_billingdocument": {"type": "string"}, "filter": {"type": "string"}}, "required": []},
+          "mock_response": 1
+        },
+        "get__billingdocument_in_billingdocumentitem_for_sap_self": {
+          "description": "Navigate from BillingDocumentItem to its parent BillingDocument.",
+          "input_schema": {"type": "object", "properties": {"billingdocument": {"type": "string"}, "billingdocumentitem": {"type": "string"}}, "required": ["billingdocument", "billingdocumentitem"]},
+          "mock_response": {"BillingDocument": "9000012345"}
+        },
+        "get__billingdocument_in_billingdocumentitempartner_for_sap_self": {
+          "description": "Navigate from BillingDocumentItemPartner to its parent BillingDocument.",
+          "input_schema": {"type": "object", "properties": {"billingdocument": {"type": "string"}, "billingdocumentitem": {"type": "string"}, "partnerfunction": {"type": "string"}}, "required": []},
+          "mock_response": {"BillingDocument": "9000012345"}
+        },
+        "get__item_in_billingdocumentitempartner_for_sap_self": {
+          "description": "Navigate from BillingDocumentItemPartner to its parent BillingDocumentItem.",
+          "input_schema": {"type": "object", "properties": {"billingdocument": {"type": "string"}, "billingdocumentitem": {"type": "string"}, "partnerfunction": {"type": "string"}}, "required": []},
+          "mock_response": {"BillingDocument": "9000012345", "BillingDocumentItem": "10"}
+        },
+        "get__billingdocument_in_billingdocumentpartner_for_sap_self": {
+          "description": "Navigate from BillingDocumentPartner to its parent BillingDocument.",
+          "input_schema": {"type": "object", "properties": {"billingdocument": {"type": "string"}, "partnerfunction": {"type": "string"}}, "required": []},
+          "mock_response": {"BillingDocument": "9000012345"}
+        }
+      }
+    },
+    "sap-s4-contractaccount-0001": {
+      "mcp_server_name": "sap.s4/CONTRACTACCOUNT_0001",
+      "description": "MCP server exposing SAP S/4HANA Contract Account (CONTRACTACCOUNT_0001) read operations as MCP tools.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the Contract Account OData service.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "mock_response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><edmx:Edmx Version=\"4.0\" xmlns:edmx=\"http://docs.oasis-open.org/odata/ns/edmx\"><edmx:DataServices><Schema Namespace=\"sap_self\"><EntityType Name=\"ContractAccount\"><Key><PropertyRef Name=\"ContractAccount\"/></Key><Property Name=\"ContractAccount\" Type=\"Edm.String\"/><Property Name=\"ContractAccountCategory\" Type=\"Edm.String\"/><Property Name=\"ContractAccountName\" Type=\"Edm.String\"/><Property Name=\"PaymentTerms\" Type=\"Edm.String\"/></EntityType></Schema></edmx:DataServices></edmx:Edmx>"
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request.",
+          "input_schema": {"type": "object", "properties": {"requests": {"type": "array"}}, "required": ["requests"]},
+          "mock_response": {"responses": []}
+        },
+        "list_contractaccount_for_sap_self": {
+          "description": "Retrieve a list of contract accounts.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter (e.g. BusinessPartner eq '1000234')"},
+              "select": {"type": "string"},
+              "orderby": {"type": "string"},
+              "top": {"type": "string"},
+              "skip": {"type": "string"},
+              "expand": {"type": "string"},
+              "count": {"type": "string"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ContractAccount": "CA-000456",
+                "ContractAccountCategory": "1",
+                "ContractAccountName": "Kestrel Industrial Supply Customer A",
+                "ContractAccountExtReference": "REF-1000234",
+                "PaymentTerms": "ZN30",
+                "PaymentMethod": "T",
+                "CreditLimit": "50000.00",
+                "Currency": "USD",
+                "BusinessPartner": "1000234",
+                "CompanyCode": "US01"
+              }
+            ]
+          }
+        },
+        "get_contractaccount_for_sap_self": {
+          "description": "Retrieve a single contract account by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "contractaccount": {"type": "string", "description": "Contract account number"},
+              "select": {"type": "string"},
+              "expand": {"type": "string"}
+            },
+            "required": ["contractaccount"]
+          },
+          "mock_response": {
+            "ContractAccount": "CA-000456",
+            "ContractAccountCategory": "1",
+            "ContractAccountName": "Kestrel Industrial Supply Customer A",
+            "PaymentTerms": "ZN30",
+            "PaymentMethod": "T",
+            "CreditLimit": "50000.00",
+            "Currency": "USD",
+            "BusinessPartner": "1000234",
+            "CompanyCode": "US01"
+          }
+        },
+        "count_contractaccount_for_sap_self": {
+          "description": "Count contract accounts.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "mock_response": 1
+        },
+        "list_contractaccountpartner_for_sap_self": {
+          "description": "Retrieve a list of contract account partners.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}, "select": {"type": "string"}, "top": {"type": "string"}}, "required": []},
+          "mock_response": {
+            "results": [
+              {
+                "ContractAccount": "CA-000456",
+                "BusinessPartner": "1000234",
+                "PaymentMethod": "T",
+                "PaymentTerms": "ZN30"
+              }
+            ]
+          }
+        },
+        "get_contractaccountpartner_for_sap_self": {
+          "description": "Retrieve a single contract account partner.",
+          "input_schema": {"type": "object", "properties": {"contractaccount": {"type": "string"}, "businesspartner": {"type": "string"}}, "required": ["contractaccount", "businesspartner"]},
+          "mock_response": {"ContractAccount": "CA-000456", "BusinessPartner": "1000234", "PaymentMethod": "T", "PaymentTerms": "ZN30"}
+        },
+        "count_contractaccountpartner_for_sap_self": {
+          "description": "Count contract account partners.",
+          "input_schema": {"type": "object", "properties": {"filter": {"type": "string"}}, "required": []},
+          "mock_response": 1
+        },
+        "list_contractaccount__contractaccountpartner_for_sap_self": {
+          "description": "Retrieve contract account partners via navigation.",
+          "input_schema": {"type": "object", "properties": {"contractaccount_contractaccount": {"type": "string"}}, "required": ["contractaccount_contractaccount"]},
+          "mock_response": {"results": [{"ContractAccount": "CA-000456", "BusinessPartner": "1000234", "PaymentTerms": "ZN30"}]}
+        },
+        "get_contractaccount__contractaccountpartner_for_sap_self": {
+          "description": "Get a single contract account partner via navigation.",
+          "input_schema": {"type": "object", "properties": {"contractaccount_contractaccount": {"type": "string"}}, "required": []},
+          "mock_response": {"ContractAccount": "CA-000456", "BusinessPartner": "1000234"}
+        },
+        "count_contractaccount__contractaccountpartner_for_sap_self": {
+          "description": "Count contract account partners via navigation.",
+          "input_schema": {"type": "object", "properties": {"contractaccount_contractaccount": {"type": "string"}, "filter": {"type": "string"}}, "required": []},
+          "mock_response": 1
+        },
+        "get__contractaccount_in_contractaccountpartner_for_sap_self": {
+          "description": "Navigate from ContractAccountPartner to its parent ContractAccount.",
+          "input_schema": {"type": "object", "properties": {"contractaccount": {"type": "string"}, "businesspartner": {"type": "string"}}, "required": ["contractaccount", "businesspartner"]},
+          "mock_response": {"ContractAccount": "CA-000456", "PaymentTerms": "ZN30"}
+        },
+        "function_retrieveaccountbalance_on_sap_self_contractaccounttype": {
+          "description": "Retrieve account balance for a contract account.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "contractaccount": {"type": "string", "description": "Contract account number"},
+              "businesspartner": {"type": "string"},
+              "companycode": {"type": "string"},
+              "fromdocumentdate": {"type": "string"},
+              "todocumentdate": {"type": "string"}
+            },
+            "required": ["contractaccount"]
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ContractAccount": "CA-000456",
+                "BusinessPartner": "1000234",
+                "OpenItemAmount": "16350.00",
+                "Currency": "USD",
+                "OverdueAmount": "9265.00",
+                "OldestDueDate": "2024-11-14"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "customer-billing-review-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 2,
+    "total_tools": 40,
+    "generated_from": ["translation.json"],
+    "generation_date": "2026-12-05"
+  }
+}

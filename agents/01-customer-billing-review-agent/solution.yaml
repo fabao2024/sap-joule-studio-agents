@@ -1,0 +1,12 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: customer-billing-review-agent-73fc2
+  version: "1.0.0"
+  description: Customer Billing Review Agent — a read-only AI agent for Kestrel Industrial Supply that retrieves and compares customer billing data and contractual payment terms from SAP S/4HANA, highlights discrepancies, and produces a Customer Billing Review Summary.
+
+assets:
+  - ref: ./assets/customer-billing-review-agent/asset.yaml
+  - ref: ./assets/sap-s4-ce-billingdocument-0001-mcp-server/asset.yaml
+  - ref: ./assets/sap-s4-contractaccount-0001-mcp-server/asset.yaml

@@ -1,0 +1,10 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: halvorsen-closing-escalation-190bc
+  version: 1.0.0
+  description: Agent extension for the SAP Financial Closing Assistant that identifies and escalates critical period-end closing issues using company-specific rules for Halvorsen Machinery Group.
+
+assets:
+  - ref: ./assets/financial-closing-escalation-agent-extension/asset.yaml
