@@ -188,6 +188,10 @@ docs/
 
 ---
 
+## About the author
+
+<img src="docs/images/author.jpg" alt="Fabio Pettian, SAP Certified Joule Studio Developer" width="600">
+
 <a href="https://www.credly.com/badges/063e631a-c099-422a-b3c5-7255558dec06/public_url"><img src="https://images.credly.com/images/b201a1ef-a02b-4d14-88ce-dd22ab8996ed/linkedin_thumb_blob" alt="SAP Certified – Joule Studio Developer badge" width="110"></a>
 
 **Fabio Pettian** · Senior AI & Cloud Engineer · SAP Certified – Joule Studio Developer ([verify on Credly](https://www.credly.com/badges/063e631a-c099-422a-b3c5-7255558dec06/public_url)) · [LinkedIn](https://www.linkedin.com/in/fabiopettian-ai) · [Medium](https://medium.com/@fabio.pettian) · [YouTube](https://youtube.com/@AI1stClass)
