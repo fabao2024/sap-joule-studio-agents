@@ -2,6 +2,7 @@
 
 # Enterprise AI Agents with SAP Joule Studio
 
+[![SAP Certified – Joule Studio Developer](https://img.shields.io/badge/SAP%20Certified-Joule%20Studio%20Developer%20(C__JSD)-0070F2?logo=sap&logoColor=white)](https://www.credly.com/badges/063e631a-c099-422a-b3c5-7255558dec06/public_url)
 ![SAP Joule Studio](https://img.shields.io/badge/SAP-Joule%20Studio-0070F2?logo=sap&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-agent-1C3C3C)
@@ -187,4 +188,6 @@ docs/
 
 ---
 
-**Fabio Pettian** · Senior AI & Cloud Engineer · [LinkedIn](https://www.linkedin.com/in/fabiopettian-ai) · [Medium](https://medium.com/@fabio.pettian) · [YouTube](https://youtube.com/@AI1stClass)
+<a href="https://www.credly.com/badges/063e631a-c099-422a-b3c5-7255558dec06/public_url"><img src="https://images.credly.com/images/b201a1ef-a02b-4d14-88ce-dd22ab8996ed/linkedin_thumb_blob" alt="SAP Certified – Joule Studio Developer badge" width="110"></a>
+
+**Fabio Pettian** · Senior AI & Cloud Engineer · SAP Certified – Joule Studio Developer ([verify on Credly](https://www.credly.com/badges/063e631a-c099-422a-b3c5-7255558dec06/public_url)) · [LinkedIn](https://www.linkedin.com/in/fabiopettian-ai) · [Medium](https://medium.com/@fabio.pettian) · [YouTube](https://youtube.com/@AI1stClass)
